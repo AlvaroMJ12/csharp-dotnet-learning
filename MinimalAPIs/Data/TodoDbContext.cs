@@ -1,5 +1,6 @@
-namespace MinimalAPIs;
+namespace MinimalAPIs.Data;
 using Microsoft.EntityFrameworkCore;
+using MinimalAPIs.Models;
 
 public class TodoDbContext : DbContext
 {

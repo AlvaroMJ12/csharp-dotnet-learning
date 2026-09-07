@@ -1,5 +1,8 @@
 using System.ComponentModel;
 using MinimalAPIs;
+using MinimalAPIs.Data;
+using MinimalAPIs.Models;
+using MinimalAPIs.DTOs;
 using Microsoft.EntityFrameworkCore;
 using System.Reflection.Metadata.Ecma335;
 
@@ -39,8 +42,9 @@ app.MapGet("/tasks/{id}", async(int id, TodoDbContext context) =>
 });
 
 // Endpoit POST
-app.MapPost("/tasks", async(TodoItem nuevaTarea, TodoDbContext context) =>
+app.MapPost("/tasks", async(CreateTodoDto dto, TodoDbContext context) =>
 {
+    var nuevaTarea = new TodoItem(0, dto.Description, dto.State);
     await context.TodoItems.AddAsync(nuevaTarea);
     await context.SaveChangesAsync();
 
@@ -65,7 +69,7 @@ app.MapDelete("/tasks/{id}", async(int id, TodoDbContext context)=>{
 
 // Endpont UPDATE
 
-app.MapPut("/tasks/{id}", async(int id, TodoItem tareaActualizada, TodoDbContext context)=>{
+app.MapPut("/tasks/{id}", async(int id, CreateTodoDto dto, TodoDbContext context)=>{
     var tareaEncontrada = await context.TodoItems.FirstOrDefaultAsync(t=> t.Id == id);
     if(tareaEncontrada is null)
     {
@@ -73,13 +77,14 @@ app.MapPut("/tasks/{id}", async(int id, TodoItem tareaActualizada, TodoDbContext
     }
     else
     {
-        tareaEncontrada.Description = tareaActualizada.Description;
-        tareaEncontrada.State = tareaActualizada.State;
+        tareaEncontrada.Description = dto.Description;
+        tareaEncontrada.State = dto.State;
         await context.SaveChangesAsync();
 
         return Results.NoContent();
     }
 });
+
 app.Run();
 
 

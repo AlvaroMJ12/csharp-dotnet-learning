@@ -1,4 +1,4 @@
-namespace MinimalAPIs;
+namespace MinimalAPIs.Models;
 public class TodoItem
 {
     public int Id {get; set;}
