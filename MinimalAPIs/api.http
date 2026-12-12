@@ -2,11 +2,11 @@
 GET http://localhost:5291/tasks
 
 ### POST
-POST http://localhost:5291/tasks 
+POST http://localhost:5291/tasks
 Content-Type: application/json
 
 {
-    "description": "Completar mi primer CRUD asíncrono con SQLite",
+    "description": "Prueba de refactorizacion de Endpoints",
     "state": "InProgress"
 }
 
@@ -18,7 +18,7 @@ PUT http://localhost:5291/tasks/1
 Content-Type: application/json
 
 {
-    "description": "Completar mi primer UPDATE CRUD asíncrono con SQLite",
+    "description": "Completar mi primer UPDATE para endpoints refactorizados",
     "state": "InProgress"
 }
 

@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("HERENCIA ETC")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+4632c6d81a1c91203d8b7cd1c45a1358c1714ea1")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+b2e0bb0e38719b815f8c648c5ffc3d1cb316c79d")]
 [assembly: System.Reflection.AssemblyProductAttribute("HERENCIA ETC")]
 [assembly: System.Reflection.AssemblyTitleAttribute("HERENCIA ETC")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

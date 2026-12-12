@@ -5,6 +5,7 @@ using MinimalAPIs.Models;
 using MinimalAPIs.DTOs;
 using Microsoft.EntityFrameworkCore;
 using System.Reflection.Metadata.Ecma335;
+using MinimalAPIs.Endpoints;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -22,68 +23,8 @@ List<TodoItem> Tasks = new List<TodoItem>
 };
 */
 
-
-// Endpoint GET
-app.MapGet("/", () => "Hello World!");
-// Obtenemos toda la lista de la bd
-app.MapGet("/tasks", async(TodoDbContext context) => await context.TodoItems.ToListAsync());
-// Obtenemos el de el id que queremos
-app.MapGet("/tasks/{id}", async(int id, TodoDbContext context) =>
-{
-    var tareaEncontrada = await context.TodoItems.FirstOrDefaultAsync( t => t.Id == id);
-    if (tareaEncontrada is not null)
-    {
-        return Results.Ok(tareaEncontrada);
-    } else
-    {
-        return Results.NotFound();
-    }
-    
-});
-
-// Endpoit POST
-app.MapPost("/tasks", async(CreateTodoDto dto, TodoDbContext context) =>
-{
-    var nuevaTarea = new TodoItem(0, dto.Description, dto.State);
-    await context.TodoItems.AddAsync(nuevaTarea);
-    await context.SaveChangesAsync();
-
-    return Results.Created($"/tasks/{nuevaTarea.Id}", nuevaTarea);
-
-});
-
-// Endpoint DELETE
-app.MapDelete("/tasks/{id}", async(int id, TodoDbContext context)=>{
-    var tareaEncontrada = await context.TodoItems.FirstOrDefaultAsync(t => t.Id == id);
-    if(tareaEncontrada is null)
-    {
-        return Results.NotFound("No se ha encontrado la tarea");
-    }
-    else
-    {
-        context.TodoItems.Remove(tareaEncontrada);
-        await context.SaveChangesAsync();
-        return Results.NoContent();
-    }
-});
-
-// Endpont UPDATE
-
-app.MapPut("/tasks/{id}", async(int id, CreateTodoDto dto, TodoDbContext context)=>{
-    var tareaEncontrada = await context.TodoItems.FirstOrDefaultAsync(t=> t.Id == id);
-    if(tareaEncontrada is null)
-    {
-        return Results.NotFound("Tarea no encontrada");
-    }
-    else
-    {
-        tareaEncontrada.Description = dto.Description;
-        tareaEncontrada.State = dto.State;
-        await context.SaveChangesAsync();
-
-        return Results.NoContent();
-    }
-});
+// Mis endpoints
+app.MapToEndpoints();
 
 app.Run();
 
